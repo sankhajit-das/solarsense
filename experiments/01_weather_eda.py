@@ -7,8 +7,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from solarsense.config.locations import get_location
 from solarsense.energy import calculate_clean_generation
-from solarsense.ingestion.weather import BHADLA, fetch_hourly_weather
+from solarsense.ingestion.weather import fetch_hourly_weather
 from solarsense.processing.aggregation import calculate_daily_metrics
 
 DATA_DIR = Path("data/raw")
@@ -21,6 +22,8 @@ END_DATE = date(2025, 1, 1)
 
 CAPACITY_MW = 10.0
 PERFORMANCE_RATIO = 0.80
+
+BHADLA = get_location("bhadla")
 
 
 def load_weather_data() -> pd.DataFrame:

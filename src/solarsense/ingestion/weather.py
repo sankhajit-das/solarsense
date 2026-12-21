@@ -1,10 +1,11 @@
 """Historical weather data ingestion from the Open-Meteo archive API."""
 
-from dataclasses import dataclass
 from datetime import date
 
 import pandas as pd
 import requests
+
+from solarsense.config.locations import LocationMeta
 
 ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
 
@@ -36,25 +37,8 @@ COLUMN_RENAMES: dict[str, str] = {
 }
 
 
-@dataclass(frozen=True)
-class Location:
-    """A geographical location for weather data collection.
-
-    Timestamps in fetched data are interpreted in the location's
-    local timezone.
-    """
-
-    name: str
-    latitude: float
-    longitude: float
-    timezone: str = "Asia/Kolkata"
-
-
-BHADLA = Location(name="bhadla", latitude=27.54, longitude=71.92)
-
-
 def fetch_hourly_weather(
-    location: Location,
+    location: LocationMeta,
     start_date: date,
     end_date: date,
 ) -> pd.DataFrame:
