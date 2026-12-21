@@ -1,7 +1,8 @@
 # ☀️ SolarSense
 
 ### Solar Farm Energy Modelling and Intelligent Maintenance Optimization
-
+[![SolarSense CI](https://github.com/sankhajit-das/solarsense/actions/workflows/ci.yml/badge.svg)]
+(https://github.com/sankhajit-das/solarsense/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 ![Platform](https://img.shields.io/badge/Platform-Linux-lightgrey)
