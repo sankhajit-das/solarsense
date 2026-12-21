@@ -1,0 +1,57 @@
+# SolarSense Multi-Location Study Registry
+# Coordinates are representative references for environmental modeling.
+
+locations:
+  bhadla:
+    name: "Bhadla Solar Park"
+    state: "Rajasthan"
+    latitude: 27.54
+    longitude: 71.92
+    timezone: "Asia/Kolkata"
+    climate_zone: "Arid Desert"
+    notes: "High direct irradiance; severe mineral dust deposition and scarce cleaning water."
+
+  jodhpur:
+    name: "Jodhpur (Thar Fringe)"
+    state: "Rajasthan"
+    latitude: 26.24
+    longitude: 73.02
+    timezone: "Asia/Kolkata"
+    climate_zone: "Semi-Arid"
+    notes: "High solar potential with seasonal monsoonal humidity and dust storms."
+
+  dhanbad:
+    name: "Dhanbad (Coal Mining Basin)"
+    state: "Jharkhand"
+    latitude: 23.80
+    longitude: 86.43
+    timezone: "Asia/Kolkata"
+    climate_zone: "Humid Subtropical / Mining Industrial"
+    notes: "Significant industrial particulate exposure, higher humidity, and seasonal monsoon washing."
+
+  singrauli:
+    name: "Singrauli Energy Hub"
+    state: "Madhya Pradesh"
+    latitude: 24.20
+    longitude: 82.67
+    timezone: "Asia/Kolkata"
+    climate_zone: "Composite Industrial"
+    notes: "High concentration of coal mining and thermal power; heavy airborne fly ash and particulate matter."
+
+  guwahati:
+    name: "Guwahati"
+    state: "Assam"
+    latitude: 26.14
+    longitude: 91.74
+    timezone: "Asia/Kolkata"
+    climate_zone: "Humid Subtropical"
+    notes: "Lower direct irradiance with frequent natural precipitation washing events."
+
+  chennai:
+    name: "Chennai (Coastal)"
+    state: "Tamil Nadu"
+    latitude: 13.08
+    longitude: 80.27
+    timezone: "Asia/Kolkata"
+    climate_zone: "Tropical Wet and Dry (Coastal)"
+    notes: "High humidity and airborne sea salt cementation risks."

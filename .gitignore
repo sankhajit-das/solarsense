@@ -73,3 +73,7 @@ artifacts/
 logs/
 *.log
 *.tmp
+
+
+# Generated exploratory analysis figures
+reports/figures/
