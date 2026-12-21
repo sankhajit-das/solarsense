@@ -7,7 +7,16 @@ authors = [
     { name = "Sankhajit Das" }
 ]
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pyarrow>=27.0.0",
+    "pyyaml>=6.0.5",
+    "requests>=2.34.2",
+    "rich>=15.0.0",
+    "typer>=0.29.5",
+    "urllib3>=2.8.1",
+]
 
 [project.scripts]
 solarsense = "solarsense.cli:main"
@@ -25,6 +34,8 @@ select = ["E", "F", "I", "B", "UP"]
 
 [dependency-groups]
 dev = [
+    "matplotlib>=3.11.2",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
+    "types-pyyaml>=6.0.12.20261220",
 ]
