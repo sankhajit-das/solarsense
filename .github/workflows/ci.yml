@@ -1,0 +1,51 @@
+name: SolarSense CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-tests:
+    name: Code Quality and Unit Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.14.0"
+          enable-cache: true
+
+      - name: Install Python
+        run: uv python install
+
+      - name: Install project dependencies
+        run: uv sync --locked
+
+      - name: Check code quality
+        run: uv run --locked ruff check .
+
+      - name: Check code formatting
+        run: uv run --locked ruff format --check .
+
+      - name: Run unit tests
+        run: uv run --locked pytest -v
+
+      - name: Run application smoke test
+        run: uv run --locked solarsense
