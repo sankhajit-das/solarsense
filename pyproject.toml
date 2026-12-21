@@ -1,0 +1,30 @@
+[project]
+name = "solarsense"
+version = "0.1.0"
+description = "Solar farm energy modelling and intelligent maintenance optimization."
+readme = "README.md"
+authors = [
+    { name = "Sankhajit Das" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.scripts]
+solarsense = "solarsense.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
