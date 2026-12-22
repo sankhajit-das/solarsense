@@ -11,12 +11,23 @@ st.set_page_config(
 )
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "data" / "processed"
+LOCAL_DATA = ROOT / "data" / "processed"
+DEMO_DATA = ROOT / "demo_data"
+
+
+def resolve_data_file(filename: str) -> Path:
+    """Prefer local outputs; use tracked demo data when they are unavailable."""
+    for directory in (LOCAL_DATA, DEMO_DATA):
+        candidate = directory / filename
+        if candidate.is_file():
+            return candidate
+    return DEMO_DATA / filename
+
 
 PATHS = {
-    "comparison": DATA / "bhadla_optimizer_comparison.csv",
-    "hourly": DATA / "bhadla_optimized_2024.parquet",
-    "decisions": DATA / "bhadla_optimizer_decisions.csv",
+    "comparison": resolve_data_file("bhadla_optimizer_comparison.csv"),
+    "hourly": resolve_data_file("bhadla_optimized_2024.parquet"),
+    "decisions": resolve_data_file("bhadla_optimizer_decisions.csv"),
 }
 
 
